@@ -8,8 +8,8 @@ export function validateCadastro(
 ): CadastroFormErrors {
   const errors: CadastroFormErrors = {};
 
-  if (!values.nome.trim()) {
-    errors.nome = 'Informe o seu nome.';
+  if (!values.name.trim()) {
+    errors.name = 'Informe o seu nome.';
   }
 
   if (!values.email.trim()) {
@@ -20,19 +20,8 @@ export function validateCadastro(
     errors.email = 'Informe um e-mail válido.';
   }
 
-  if (!values.telefone.trim()) {
-    errors.telefone = 'Informe o seu telefone.';
+  if (!values.phone.trim()) {
+    errors.phone = 'Informe o seu telefone.';
   }
-
-  if (values.senha.length < 8) {
-    errors.senha = 'A senha deve ter pelo menos 8 caracteres.';
-  }
-
-  if (!values.confirmarSenha) {
-    errors.confirmarSenha = 'Confirme a sua senha.';
-  } else if (values.confirmarSenha !== values.senha) {
-    errors.confirmarSenha = 'As senhas não coincidem.';
-  }
-
   return errors;
 }

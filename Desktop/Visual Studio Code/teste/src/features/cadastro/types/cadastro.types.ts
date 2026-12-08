@@ -1,9 +1,7 @@
 export type CadastroFormValues = {
-    nome: string
+    name: string
     email: string
-    telefone: string
-    senha: string
-    confirmarSenha: string
+    phone: string
 }
 export type CadastroFormErrors = Partial<
 Record<keyof CadastroFormValues, string>>

@@ -11,22 +11,17 @@ import type {
 } from '../types/cadastro.types';
 
 import { validateCadastro } from '../utils/validateCadastro';
+import { createUser } from '../../../services/UserService';
 
 const initialValues: CadastroFormValues = {
-  nome: '',
+  name: '',
   email: '',
-  telefone: '',
-  senha: '',
-  confirmarSenha: '',
+  phone: '',
 };
 
 export default function CadastroForm() {
-  const [values, setValues] =
-    useState<CadastroFormValues>(initialValues);
-
-  const [errors, setErrors] =
-    useState<CadastroFormErrors>({});
-
+  const [values, setValues] = useState<CadastroFormValues>(initialValues);
+  const [errors, setErrors] = useState<CadastroFormErrors>({});
   const [success, setSuccess] = useState(false);
 
   function handleChange(
@@ -42,9 +37,9 @@ export default function CadastroForm() {
     setSuccess(false);
   }
 
-  function handleSubmit(
-    event: FormEvent<HTMLFormElement>,
-  ): void {
+  async function handleSubmit(
+    event: React.FormEvent,
+  ): Promise<void> {
     event.preventDefault();
 
     const validationErrors = validateCadastro(values);
@@ -57,6 +52,11 @@ export default function CadastroForm() {
     }
 
     // A chamada à API será adicionada aqui.
+    try{
+      await createUser(values);
+    } catch {
+      return;
+    }
     // Este exemplo apenas valida os dados na interface.
 
     setSuccess(true);
@@ -64,28 +64,22 @@ export default function CadastroForm() {
   }
 
   return (
-    <Stack
-      component="form"
-      spacing={2.5}
-      onSubmit={handleSubmit}
-      noValidate
-    >
+    <form onSubmit={handleSubmit}>
       {success && (
         <Alert severity="success">
-          Dados validados com sucesso! Este exemplo ainda
-          não guarda o cadastro.
+          Dados validos com sucesso!
         </Alert>
       )}
 
       <FormInput
-        name="nome"
+        name="name  "
         label="Nome completo"
         autoComplete="name"
-        value={values.nome}
+        value={values.name}
         onChange={(event) =>
-          handleChange('nome', event.target.value)
+          handleChange('name', event.target.value)
         }
-        errorMessage={errors.nome}
+        errorMessage={errors.name}
       />
 
       <FormInput
@@ -106,40 +100,16 @@ export default function CadastroForm() {
         type="tel"
         autoComplete="tel"
         placeholder="+244 9XX XXX XXX"
-        value={values.telefone}
+        value={values.phone}
         onChange={(event) =>
-          handleChange('telefone', event.target.value)
+          handleChange('phone', event.target.value)
         }
-        errorMessage={errors.telefone}
-      />
-
-      <FormInput
-        name="senha"
-        label="Senha"
-        type="password"
-        autoComplete="new-password"
-        value={values.senha}
-        onChange={(event) =>
-          handleChange('senha', event.target.value)
-        }
-        errorMessage={errors.senha}
-      />
-
-      <FormInput
-        name="confirmarSenha"
-        label="Confirmar senha"
-        type="password"
-        autoComplete="new-password"
-        value={values.confirmarSenha}
-        onChange={(event) =>
-          handleChange('confirmarSenha', event.target.value)
-        }
-        errorMessage={errors.confirmarSenha}
+        errorMessage={errors.phone}
       />
 
       <AppButton type="submit" fullWidth>
         Criar conta
       </AppButton>
-    </Stack>
+    </form>
   );
 }
